@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - SIS Red Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="navbar"></nav>
+  <main>
+    <h1>Dashboard</h1>
+    <div id="status" class="message" hidden role="alert"></div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="stat-label">Total mahasiswa (data dummy)</div>
+        <div class="stat-value" id="total">-</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Login sebagai</div>
+        <div class="stat-value" style="font-size:22px" id="who">-</div>
+        <div class="stat-label" id="role"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>Menu</strong>
+      <p>
+        <a class="btn" href="search.html">Cari mahasiswa</a>
+        <a class="btn btn-outline" id="log-link" href="activity-logs.html" hidden>Activity log</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

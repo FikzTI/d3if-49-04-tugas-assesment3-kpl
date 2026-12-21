@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - SIS Red Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="login-box">
+    <div class="card">
+      <h1>Student Information System</h1>
+      <form id="login-form" novalidate>
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username" maxlength="50" autofocus>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" maxlength="255">
+
+        <div id="status" class="message" hidden role="alert"></div>
+
+        <button type="submit" class="btn" id="submit-btn" style="width:100%;margin-top:8px">Masuk</button>
+      </form>
+    </div>
+    <p class="hint" id="mock-hint" hidden>Mode mock aktif. Coba: admin / admin123 atau operator / operator123</p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
