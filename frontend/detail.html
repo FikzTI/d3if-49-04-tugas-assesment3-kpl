@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Mahasiswa - SIS Red Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav id="navbar"></nav>
+  <main>
+    <h1>Detail Mahasiswa</h1>
+    <div id="status" class="message" hidden role="alert"></div>
+
+    <div class="card" id="detail-card" hidden>
+      <dl>
+        <dt>NIM</dt><dd id="d-nim"></dd>
+        <dt>Nama</dt><dd id="d-nama"></dd>
+        <dt>Program Studi</dt><dd id="d-prodi"></dd>
+        <dt>Semester</dt><dd id="d-semester"></dd>
+      </dl>
+    </div>
+
+    <p><a class="btn btn-outline" href="search.html">&larr; Kembali ke pencarian</a></p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>
