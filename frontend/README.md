@@ -13,9 +13,11 @@ Akun dummy: `admin / admin123` (ADMIN), `operator / operator123` (OPERATOR).
 
 ## Pindah ke backend asli
 1. Jalankan backend (`php artisan serve`, port 8000)
-2. Ubah `USE_MOCK: false` di `js/config.js`
-3. Minta Fikri set `SANCTUM_STATEFUL_DOMAINS=localhost:5500` di `.env` backend
-4. Cocokkan field respons dashboard/students/activity-logs (lihat TODO di `js/dashboard.js`)
+2. `js/config.js` sudah `USE_MOCK: false` dan otomatis memilih host API sesuai
+   host halaman (`localhost` atau `127.0.0.1`) agar cookie Sanctum/CSRF cocok.
+3. Backend `.env` harus memuat `SANCTUM_STATEFUL_DOMAINS` dan `CORS_ALLOWED_ORIGINS`
+   untuk host yang dipakai (`localhost:5500,127.0.0.1:5500`).
+4. Cocokkan field respons dashboard/students/activity-logs (lihat kontrak v0.2).
 
 ## Struktur
 - `js/api.js`  : satu-satunya tempat nembak backend (sudah urus CSRF + cookie Sanctum)

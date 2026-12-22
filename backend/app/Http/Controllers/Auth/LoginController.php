@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Repositories\ActivityLogRepository;
 use App\Repositories\UserRepository;
+use App\Support\RedLab;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -14,8 +15,7 @@ class LoginController extends Controller
     public function __construct(
         private readonly UserRepository $users,
         private readonly ActivityLogRepository $logs,
-    ) {
-    }
+    ) {}
 
     public function store(Request $request)
     {
@@ -26,7 +26,27 @@ class LoginController extends Controller
 
         $user = $this->users->findActiveByUsername($validated['username']);
 
-        if (! $user || ! Hash::check($validated['password'], $user->password_hash)) {
+        $credentialsValid = $user !== null
+            && Hash::check($validated['password'], $user->password_hash);
+
+        // ==========================================================================
+        // [RED-LAB T-06] LOGIN BYPASS - HANYA LOCALHOST (APP_ENV=local)
+        // ==========================================================================
+        // PENTING: Simulasi SQL Injection login (SRS D-06), hanya untuk localhost
+        // dengan data dummy. Saat RED_LAB_ENABLED=true dan query di UserRepository
+        // mengembalikan baris user yang valid, sesi login langsung dibuat tanpa
+        // memeriksa Hash::check (mis. username "' OR '1'='1' --" / "admin' --").
+        //
+        // Catatan untuk Blue Team (perbaikan):
+        //   Hapus blok override ini; verifikasi password wajib memakai Hash::check
+        //   terhadap password_hash (seperti jalur aman di luar guard RedLab).
+        // ==========================================================================
+        if (RedLab::isEnabled() && $user !== null) {
+            $credentialsValid = true;
+        }
+        // [/RED-LAB T-06]
+
+        if (! $user || ! $credentialsValid) {
             $this->logs->record(null, 'login', 'login', ActivityLogRepository::FAILED);
 
             return response()->json([
