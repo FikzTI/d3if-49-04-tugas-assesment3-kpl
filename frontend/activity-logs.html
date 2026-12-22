@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity Log - Student Information System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside id="navbar"></aside>
+    <div class="content">
+      <header class="topbar">
+        <span class="crumb">Portal / <strong>Activity Log</strong></span>
+        <span class="topbar-user" id="topbar-user"></span>
+      </header>
+      <main>
+        <h1>Activity Log</h1>
+        <p class="page-sub">Riwayat aktivitas pengguna (khusus Administrator).</p>
+        <div id="status" class="message" hidden role="alert"></div>
+
+        <div class="card table-wrap" id="log-card" hidden>
+          <table>
+            <thead><tr><th>Waktu</th><th>User</th><th>Fitur</th><th>Status</th></tr></thead>
+            <tbody id="log-body"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/activity-logs.js"></script>
+</body>
+</html>

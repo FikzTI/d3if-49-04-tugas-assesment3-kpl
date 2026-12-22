@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pencarian - Student Information System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside id="navbar"></aside>
+    <div class="content">
+      <header class="topbar">
+        <span class="crumb">Portal / <strong>Pencarian</strong></span>
+        <span class="topbar-user" id="topbar-user"></span>
+      </header>
+      <main>
+        <h1>Pencarian Mahasiswa</h1>
+        <p class="page-sub">Cari berdasarkan NIM atau nama.</p>
+
+        <div class="card">
+          <form id="search-form" class="search-row" novalidate>
+            <input type="text" id="q" name="q" placeholder="Ketik NIM atau nama..." maxlength="100" aria-label="Kata kunci">
+            <button type="submit" class="btn" id="search-btn">Cari</button>
+          </form>
+          <div id="status" class="message" hidden role="status"></div>
+        </div>
+
+        <div class="card table-wrap" id="result-card" hidden>
+          <table>
+            <thead>
+              <tr><th>NIM</th><th>Nama</th><th>Program Studi</th><th>Semester</th><th></th></tr>
+            </thead>
+            <tbody id="result-body"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>
