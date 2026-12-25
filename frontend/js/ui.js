@@ -19,9 +19,12 @@ const UI = {
     const nav = document.getElementById('navbar');
     nav.innerHTML = '';
 
-    const brand = document.createElement('span');
+    const brand = document.createElement('div');
     brand.className = 'brand';
-    brand.textContent = 'SIS Red Lab';
+    brand.textContent = 'Student Information System';
+    const brandSub = document.createElement('small');
+    brandSub.textContent = 'Group B Security Lab';
+    brand.appendChild(brandSub);
     nav.appendChild(brand);
 
     const links = document.createElement('div');
@@ -35,10 +38,14 @@ const UI = {
     });
     nav.appendChild(links);
 
+    const foot = document.createElement('div');
+    foot.className = 'sidebar-foot';
+
     const who = document.createElement('span');
     who.className = 'who';
-    who.textContent = user.username + ' (' + user.role + ')';
-    nav.appendChild(who);
+    who.textContent = user.username;
+    foot.appendChild(who);
+    foot.appendChild(UI.roleBadge(user.role));
 
     const btn = document.createElement('button');
     btn.className = 'btn btn-outline';
@@ -47,7 +54,24 @@ const UI = {
       await Api.logout();
       window.location.href = 'login.html';
     });
-    nav.appendChild(btn);
+    foot.appendChild(btn);
+    nav.appendChild(foot);
+
+    const top = document.getElementById('topbar-user');
+    if (top) {
+      top.textContent = '';
+      const name = document.createElement('span');
+      name.textContent = user.username;
+      top.appendChild(name);
+      top.appendChild(UI.roleBadge(user.role));
+    }
+  },
+
+  roleBadge(role) {
+    const b = document.createElement('span');
+    b.className = 'badge role-' + String(role).replace(/[^A-Z]/g, '');
+    b.textContent = role;
+    return b;
   },
 
   // Tampilkan pesan di elemen (pakai textContent, bukan innerHTML)

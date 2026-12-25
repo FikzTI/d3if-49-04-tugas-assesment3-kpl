@@ -3,40 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dashboard - SIS Red Lab</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>Dashboard - Student Information System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=redlab2">
 </head>
 <body>
-  <nav id="navbar"></nav>
-  <main>
-    <h1>Dashboard</h1>
-    <div id="status" class="message" hidden role="alert"></div>
+  <div class="app">
+    <aside id="navbar"></aside>
+    <div class="content">
+      <header class="topbar">
+        <span class="crumb">Portal / <strong>Dashboard</strong></span>
+        <span class="topbar-user" id="topbar-user"></span>
+      </header>
+      <main>
+        <h1>Dashboard</h1>
+        <p class="page-sub">Ringkasan sistem informasi mahasiswa.</p>
+        <div id="status" class="message" hidden role="alert"></div>
 
-    <div class="grid">
-      <div class="card">
-        <div class="stat-label">Total mahasiswa (data dummy)</div>
-        <div class="stat-value" id="total">-</div>
-      </div>
-      <div class="card">
-        <div class="stat-label">Login sebagai</div>
-        <div class="stat-value" style="font-size:22px" id="who">-</div>
-        <div class="stat-label" id="role"></div>
-      </div>
+        <div class="grid">
+          <div class="card">
+            <div class="stat-label">Total mahasiswa (data dummy)</div>
+            <div class="stat-value" id="total">-</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Login sebagai</div>
+            <div class="stat-value" style="font-size:22px" id="who">-</div>
+            <div class="stat-label" style="margin-top:6px;text-transform:none;letter-spacing:0" id="role"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Menu</h2>
+          <div class="actions">
+            <a class="btn" href="search.html">Cari mahasiswa</a>
+            <a class="btn btn-outline" id="log-link" href="activity-logs.html" hidden>Activity log</a>
+          </div>
+        </div>
+      </main>
     </div>
+  </div>
 
-    <div class="card">
-      <strong>Menu</strong>
-      <p>
-        <a class="btn" href="search.html">Cari mahasiswa</a>
-        <a class="btn btn-outline" id="log-link" href="activity-logs.html" hidden>Activity log</a>
-      </p>
-    </div>
-  </main>
-
-  <script src="js/config.js"></script>
-  <script src="js/mock.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/dashboard.js"></script>
+  <script src="js/config.js?v=redlab2"></script>
+  <script src="js/mock.js?v=redlab2"></script>
+  <script src="js/api.js?v=redlab2"></script>
+  <script src="js/ui.js?v=redlab2"></script>
+  <script src="js/dashboard.js?v=redlab2"></script>
 </body>
 </html>

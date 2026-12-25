@@ -3,31 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Detail Mahasiswa - SIS Red Lab</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>Detail Mahasiswa - Student Information System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=redlab2">
 </head>
 <body>
-  <nav id="navbar"></nav>
-  <main>
-    <h1>Detail Mahasiswa</h1>
-    <div id="status" class="message" hidden role="alert"></div>
+  <div class="app">
+    <aside id="navbar"></aside>
+    <div class="content">
+      <header class="topbar">
+        <span class="crumb">Portal / Pencarian / <strong>Detail</strong></span>
+        <span class="topbar-user" id="topbar-user"></span>
+      </header>
+      <main>
+        <h1>Detail Mahasiswa</h1>
+        <p class="page-sub">Data akademik mahasiswa.</p>
+        <div id="status" class="message" hidden role="alert"></div>
 
-    <div class="card" id="detail-card" hidden>
-      <dl>
-        <dt>NIM</dt><dd id="d-nim"></dd>
-        <dt>Nama</dt><dd id="d-nama"></dd>
-        <dt>Program Studi</dt><dd id="d-prodi"></dd>
-        <dt>Semester</dt><dd id="d-semester"></dd>
-      </dl>
+        <div class="card" id="detail-card" hidden>
+          <dl>
+            <dt>NIM</dt><dd class="mono" id="d-nim"></dd>
+            <dt>Nama</dt><dd id="d-nama"></dd>
+            <dt>Program Studi</dt><dd id="d-prodi"></dd>
+            <dt>Semester</dt><dd id="d-semester"></dd>
+          </dl>
+        </div>
+
+        <p><a class="btn btn-outline" href="search.html">&larr; Kembali ke pencarian</a></p>
+      </main>
     </div>
+  </div>
 
-    <p><a class="btn btn-outline" href="search.html">&larr; Kembali ke pencarian</a></p>
-  </main>
-
-  <script src="js/config.js"></script>
-  <script src="js/mock.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/detail.js"></script>
+  <script src="js/config.js?v=redlab2"></script>
+  <script src="js/mock.js?v=redlab2"></script>
+  <script src="js/api.js?v=redlab2"></script>
+  <script src="js/ui.js?v=redlab2"></script>
+  <script src="js/detail.js?v=redlab2"></script>
 </body>
 </html>

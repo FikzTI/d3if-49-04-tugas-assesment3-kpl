@@ -9,9 +9,10 @@
   const body = document.getElementById('result-body');
   const btn = document.getElementById('search-btn');
 
-  function cell(text) {
+  function cell(text, mono) {
     const td = document.createElement('td');
     td.textContent = text ?? '-'; // textContent: aman dari injeksi HTML
+    if (mono) td.className = 'mono';
     return td;
   }
 
@@ -19,7 +20,7 @@
     body.innerHTML = '';
     rows.forEach((s) => {
       const tr = document.createElement('tr');
-      tr.appendChild(cell(s.nim));
+      tr.appendChild(cell(s.nim, true));
       tr.appendChild(cell(s.nama));
       tr.appendChild(cell(s.program_studi));
       tr.appendChild(cell(s.semester));

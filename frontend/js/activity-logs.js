@@ -35,6 +35,7 @@
         td.appendChild(b);
       } else {
         td.textContent = v ?? '-';
+        if (i === 0) td.className = 'mono';
       }
       tr.appendChild(td);
     });

@@ -1,34 +1,44 @@
 <!doctype html>
 <html lang="id">
-<head>
+<>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login - SIS Red Lab</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>Login - Student Information System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=redlab2">
 </head>
 <body>
-  <main class="login-box">
-    <div class="card">
-      <h1>Student Information System</h1>
-      <form id="login-form" novalidate>
-        <label for="username">Username</label>
-        <input type="text" id="username" name="username" autocomplete="username" maxlength="50" autofocus>
+  <div class="login-page">
+    <main class="login-box">
+      <div class="login-id">
+        <div class="org">Group B Security Lab</div>
+        <h1>Student Information System</h1>
+        <p>Masuk dengan akun yang terdaftar.</p>
+      </div>
+      <div class="card">
+        <form id="login-form" novalidate>
+          <label for="username" style="margin-top:0">Username</label>
+          <input type="text" id="username" name="username" autocomplete="username" maxlength="50" autofocus>
 
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" autocomplete="current-password" maxlength="255">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" maxlength="255">
 
-        <div id="status" class="message" hidden role="alert"></div>
+          <div id="status" class="message" hidden role="alert"></div>
 
-        <button type="submit" class="btn" id="submit-btn" style="width:100%;margin-top:8px">Masuk</button>
-      </form>
-    </div>
-    <p class="hint" id="mock-hint" hidden>Mode mock aktif. Coba: admin / admin123 atau operator / operator123</p>
-  </main>
+          <button type="submit" class="btn btn-block" id="submit-btn">Masuk</button>
+        </form>
+      </div>
+      <p class="hint" id="mock-hint" hidden>Mode mock aktif. Coba: admin / admin123 atau operator / operator123</p>
+      <p class="foot">Lingkungan lab lokal &middot; data fiktif</p>
+    </main>
+  </div>
 
-  <script src="js/config.js"></script>
-  <script src="js/mock.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/login.js"></script>
+  <script src="js/config.js?v=redlab2"></script>
+  <script src="js/mock.js?v=redlab2"></script>
+  <script src="js/api.js?v=redlab2"></script>
+  <script src="js/ui.js?v=redlab2"></script>
+  <script src="js/login.js?v=redlab2"></script>
 </body>
 </html>
