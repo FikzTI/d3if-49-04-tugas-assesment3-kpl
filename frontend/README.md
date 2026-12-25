@@ -15,6 +15,8 @@ Akun dummy: `admin / admin123` (ADMIN), `operator / operator123` (OPERATOR).
 1. Jalankan backend (`php artisan serve`, port 8000)
 2. `js/config.js` sudah `USE_MOCK: false` dan otomatis memilih host API sesuai
    host halaman (`localhost` atau `127.0.0.1`) agar cookie Sanctum/CSRF cocok.
+   Semua script/CSS memakai query `?v=redlab2`; bila browser masih memegang cache
+   lama, lakukan hard reload (`Ctrl+Shift+R`) sekali.
 3. Backend `.env` harus memuat `SANCTUM_STATEFUL_DOMAINS` dan `CORS_ALLOWED_ORIGINS`
    untuk host yang dipakai (`localhost:5500,127.0.0.1:5500`).
 4. Cocokkan field respons dashboard/students/activity-logs (lihat kontrak v0.2).
